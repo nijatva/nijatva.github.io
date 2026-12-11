@@ -139,7 +139,7 @@ APPS = [
          summary="Audit the apps on your phone and flag the ones that depend on third-party SDKs.",
          features=["Lists installed apps with package detail", "Flags apps that depend on ads SDKs",
                    "Export the audit as a list", "Uninstall from one screen"]),
-    # not one of the 24: the store that ships them
+    # not one of the 28: the store that ships them
     dict(slug="appstore", name="Appstore", phase=0, size="L", status="in-progress", tile="olive",
          suite=False,
          summary="A curated store for the suite. Featured apps, categories, search, updates and an install pipeline that verifies every APK before it runs.",
@@ -149,7 +149,7 @@ APPS = [
                    "Kotlin and Jetpack Compose, no image loader, no Firebase"],
          source_public=False,
          note="v0.8.0. Source is private for now; debug builds only, no release signing yet."),
-    # ---- the ecosystem: real projects that are not part of the 24
+    # ---- the ecosystem: real projects that are not part of the 28
     dict(slug="photos", name="Photos", phase=0, size="L", status="shipped", tile="teal", suite=False,
          summary="A local-first gallery with on-device labelling, face detection, text recognition, albums, a vault and a trash.",
          features=["On-device ML Kit: labelling, faces and text, all bundled in the APK",

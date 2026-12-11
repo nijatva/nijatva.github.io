@@ -107,6 +107,18 @@
   footer a:hover { color: var(--ink); }
   footer .spacer { margin-left: auto; }
 </style>
+<style>
+/* Phone-only touch targets. Desktop (mouse) is untouched, so Windows looks the same. */
+@media (hover: none), (pointer: coarse) {
+  .link, .nav a, nav a, footer a, .footer a, .crumbs a {
+    display: inline-block;
+    min-height: 32px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    line-height: 20px;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -119,7 +131,7 @@
       <span>Nijatva Camera</span>
     </span>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#web">Web</a>
+      <a href="#web">Prototype</a>
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="../../apps/camera.html">App page</a>
@@ -147,7 +159,7 @@
       </a>
       <a class="btn" href="../../camera/" id="web">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.4"/><path d="M10 8.6l5.4 3.4-5.4 3.4z"/></svg>
-        Open the web app
+        View UI prototype
       </a>
       <a class="btn" href="https://github.com/nijatva/nijatva-camera">View source</a>
     </div>
@@ -176,7 +188,7 @@
           <p>Runs in a tab: live viewfinder, grid, front and back cameras, capture straight to
           your device. No install, no account. What a browser cannot give it — manual exposure,
           RAW, stacking — it does not pretend to.</p>
-          <a class="link" href="../../camera/">Open the web app &rarr;</a>
+          <a class="link" href="../../camera/">View UI prototype &rarr;</a>
         </div>
       </div>
     </div>

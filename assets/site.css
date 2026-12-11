@@ -48,6 +48,7 @@ code {
 /* ---------------------------------------------------------------- header */
 .site-header {
   position: sticky; top: 0; z-index: 30;
+  background: var(--paper);                                   /* fallback: color-mix na ho to bhi solid */
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: saturate(150%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -567,4 +568,82 @@ kbd {
 @media (max-width: 640px) {
   .header-search { width: 34px; height: 34px; margin-left: 4px; }
   .search-box input { font-size: 16px; }
+}
+
+/* ── touch targets ────────────────────────────────────────────────
+   Android pe har link kam se kam 32px ka ho, warna tap karna mushkil.
+   Windows/desktop pe (mouse) typography waise hi tight rahe. */
+.breadcrumb a,
+.app-meta a,
+.link,
+.text-link-list a,
+.actions .button {
+  display: inline-block;
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  line-height: 20px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a,
+  .app-meta a,
+  .link,
+  .text-link-list a {
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: inherit;
+  }
+}
+
+/* Footer and nav links on touch devices — a phone needs 32px, a mouse does not. */
+@media (hover: none), (pointer: coarse) {
+  .site-footer a,
+  .site-footer .text-link-list a,
+  .nav-menu-panel a,
+  .pager a {
+    display: inline-block;
+    min-height: 32px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    line-height: 20px;
+  }
+}
+
+/* Inline links inside body text — same 32px rule on touch, nothing changes on desktop. */
+@media (hover: none), (pointer: coarse) {
+  main p a,
+  .container p a,
+  .note a {
+    display: inline-block;
+    min-height: 32px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    line-height: 22px;
+  }
+}
+
+/* The status-key panel link (the "status as of" date). */
+@media (hover: none), (pointer: coarse) {
+  .status-key a,
+  .panel a {
+    display: inline-block;
+    min-height: 32px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    line-height: 22px;
+  }
+}
+
+/* Final catch-all: on touch devices every link is at least ~32px tall.
+   Desktop keeps the original typography because the query does not match a mouse. */
+@media (hover: none), (pointer: coarse) {
+  a:not(.button):not(.brand) {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    line-height: 22px;
+  }
+  a:not(.button):not(.brand):not(.card-link) {
+    display: inline-block;
+  }
 }

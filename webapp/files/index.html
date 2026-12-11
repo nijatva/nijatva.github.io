@@ -94,6 +94,18 @@
     .nav nav a.hide-sm{display:none}
   }
 </style>
+<style>
+/* Phone-only touch targets. Desktop (mouse) is untouched, so Windows looks the same. */
+@media (hover: none), (pointer: coarse) {
+  .link, .nav a, nav a, footer a, .footer a, .crumbs a {
+    display: inline-block;
+    min-height: 32px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    line-height: 20px;
+  }
+}
+</style>
 </head>
 <body>
 
@@ -119,7 +131,7 @@
       <h1>Your files.<br><span>Your control.</span></h1>
       <p class="lead">A fast, lightweight Android file manager built in plain Java. Browse, organise, preview and clean up your storage — with no internet permission at all.</p>
       <div class="cta">
-        <a class="btn primary" href="../files.html">Open the web app</a>
+        <a class="btn primary" href="../files.html">View UI prototype</a>
         <a class="btn ghost" href="https://github.com/nijatva/nijatva-file">View source</a>
       </div>
       <p class="tiny">Android 6.0+ · ~120 KB · open source (Apache-2.0)</p>
@@ -188,7 +200,7 @@
       </div>
       <div class="cta">
         <a class="btn primary" href="https://github.com/nijatva/nijatva-file">View source</a>
-        <a class="btn ghost" href="../files.html">Open the web app</a>
+        <a class="btn ghost" href="../files.html">View UI prototype</a>
       </div>
     </div>
   </section>
@@ -199,7 +211,7 @@
     <div>© 2026 Nijatva · Designed &amp; developed by Vasudev Dangaya</div>
     <div class="cta" style="gap:14px">
       <a href="https://github.com/nijatva/nijatva-file">GitHub</a>
-      <a href="../files.html">Web app</a>
+      <a href="../files.html">UI prototype</a>
       <span class="stamp">site v1.0 · 2026-11-23</span>
     </div>
   </div>

@@ -157,7 +157,7 @@ def footer(root=""):
           <img src="{root}assets/logo.svg" alt="" width="32" height="32">
           <span>Nijatva</span>
         </div>
-        <p>Small, single-purpose Android apps with no Google Play Services, no accounts, no ads and no analytics. Built in India.</p>
+        <p>Small, single-purpose Android apps with no ads, no tracking, no accounts, no ads and no analytics. Built in India.</p>
         <a class="dev-card" href="{root}developer.html">
           <div class="dev-avatar" aria-hidden="true">VD</div>
           <div>
@@ -170,7 +170,7 @@ def footer(root=""):
       <div>
         <h2>Apps</h2>
         <div class="footer-links">
-          <a href="{root}apps.html">All 24 apps</a>
+          <a href="{root}apps.html">All 28 apps</a>
           <a href="{root}apps.html#phase-1">Phase 1 &middot; Small apps</a>
           <a href="{root}apps.html#phase-4">Phase 4 &middot; Flagship</a>
         </div>
@@ -233,15 +233,17 @@ def app_card(app, root="", media_note=False):
 
 # ---------------------------------------------------------------- index
 def build_index():
-    wall = ["notes", "gallery", "browser", "calendar", "camera", "music",
-            "files", "clock", "keyboard"]
+    # A sample of the set, filtered against what actually exists: removing an app
+    # from apps_data.py must not break the build.
     by = {a["slug"]: a for a in APPS}
+    wall = [s for s in ["notes", "photos", "browser", "calendar", "camera", "music",
+                        "files", "clock", "keyboard"] if s in by]
     tiles = "\n".join(
         f'        <div class="wall-tile"><img src="assets/icons/{s}.svg" alt="" width="46" height="46" loading="lazy">'
         f'<span>{E(by[s]["name"])}</span></div>' for s in wall)
 
     trust = [
-        ("shield", "No Google Play Services",
+        ("shield", "No ads, no tracking",
          "Built for AOSP without GMS, so it runs on de-Googled Android and on BharOS."),
         ("user", "No accounts", "There is nothing to sign up for. Everything stays in device storage."),
         ("eye", "No ads or analytics", "No tracking SDK is linked in. Not disabled, not opt-out. Absent."),
@@ -278,9 +280,9 @@ def build_index():
       <div class="hero-copy">
         <p class="eyebrow">Made in India</p>
         <h1 class="hero-title">Nijatva</h1>
-        <p class="lead lede-narrow">Twenty-four small, single-purpose Android apps for the things a phone already does. Each one does a job and then gets out of the way. No account, no ads, no tracker, no Google Play Services.</p>
+        <p class="lead lede-narrow">Twenty-four small, single-purpose Android apps for the things a phone already does. Each one does a job and then gets out of the way. No account, no ads, no tracker, no ads, no tracking.</p>
         <div class="actions">
-          <a class="button primary" href="apps.html">Explore the 24 apps</a>
+          <a class="button primary" href="apps.html">Explore the 28 apps</a>
           <a class="button" href="architecture.html">How it is built</a>
         </div>
       </div>
@@ -301,7 +303,7 @@ def build_index():
           <h2 class="section-title">Eight apps ship releases</h2>
         </div>
         <div>
-          <p class="lead">Eight of the twenty-four have a downloadable build, and four more ship beside them — Photos, Video Player, Drive and Browser Mini X. The Appstore ties them together.</p>
+          <p class="lead">Eight of the twenty-four have a downloadable build, and three more ship beside them — Photos, Video Player and the Web Store. The Appstore ties them together.</p>
           <a class="section-link" href="apps.html">View the full list</a>
         </div>
       </div>
@@ -316,7 +318,7 @@ def build_index():
       <div class="section-heading">
         <div>
           <p class="eyebrow">The suite</p>
-          <h2 class="section-title">24 apps, built in four phases</h2>
+          <h2 class="section-title">28 apps, built in four phases</h2>
         </div>
         <div>
           <p class="lead">Foundation first, then the small apps, then the phone roles, then the flagship builds. Nothing ships until the shared pieces exist.</p>
@@ -383,8 +385,8 @@ def build_index():
 
 </main>
 {footer("")}"""
-    return head("Nijatva — 24 Android apps with no Google Play Services",
-                "Nijatva is a suite of 24 small, single-purpose Android apps built without Google Play Services, accounts, ads or analytics. Made in India.",
+    return head("Nijatva — 24 Android apps with no ads, no tracking",
+                "Nijatva is a suite of 24 small, single-purpose Android apps built without ads or tracking, accounts, ads or analytics. Made in India.",
                 SITE + "/") + body
 
 
@@ -420,7 +422,7 @@ def build_apps():
           <p class="eyebrow">Ecosystem</p>
           <h2 class="section-title">Not one of the 24</h2>
         </div>
-        <div><p class="lead">Seven projects that sit beside the plan: the store that ships the suite, a gallery with on-device machine learning, a player that runs on five platforms, a file vault and a browser that installs alongside the main one.</p></div>
+        <div><p class="lead">Seven projects that sit beside the plan: the store that ships the suite, Photos with on-device machine learning, a player that runs on five platforms, and a file vault.</p></div>
       </div>
       <div class="grid three">
 {eco_cards}
@@ -556,9 +558,9 @@ def build_app_pages():
             pager = f'\n  <div class="container pager">\n    {left}\n    {right}\n  </div>'
 
         store_note = ("This is the store itself: every other app on this site installs through it. "
-                      "No Google Play Services, no account, no ads, no analytics."
+                      "No ads, no tracking, no account, no ads, no analytics."
                       if not app.get("suite", True) else
-                      "Like every app in the suite: no Google Play Services, no account, no ads, no analytics. Distribution is an APK, never a store.")
+                      "Like every app in the suite: no ads, no tracking, no account, no ads, no analytics. Distribution is an APK, never a store.")
         body = f"""{header("../", "")}
 <main id="main">
   <div class="container breadcrumb"><a href="../apps.html">Apps</a> &nbsp;/&nbsp; {E(app["name"])}</div>
@@ -629,7 +631,7 @@ def build_architecture():
         <div class="connector"></div>
         <div class="row3">
           <div class="layer mid"><b>Phase 1 &middot; 5</b><small>Calc, Clock, Notes, QR, Files</small></div>
-          <div class="layer mid"><b>Phase 2 and 3 &middot; 15</b><small>Gallery, Music, Recorder, PDF, Device Info, Weather, Dialer, Contacts, SMS, Calendar, Camera, Expenses, Tasks, RSS, Vault</small></div>
+          <div class="layer mid"><b>Phase 2 and 3 &middot; 15</b><small>Music, Recorder, PDF, Device Info, Weather, Dialer, Contacts, SMS, Calendar, Camera, Expenses, Tasks, RSS, Vault</small></div>
           <div class="layer mid"><b>Phase 4 &middot; 4</b><small>Keyboard, Launcher, Browser, App Manager</small></div>
         </div>
       </div>"""
@@ -640,8 +642,8 @@ def build_architecture():
   <section class="section">
     <div class="container">
       <p class="eyebrow">Architecture</p>
-      <h1 class="page-title">Four modules, 24 apps, one rule.</h1>
-      <p class="lead">Local-first, zero-tracking, no Google Play Services. This page is how the suite is actually put together, including where the build stands today.</p>
+      <h1 class="page-title">Four modules, 28 apps, one rule.</h1>
+      <p class="lead">Local-first, zero-tracking, no ads, no tracking. This page is how the suite is actually put together, including where the build stands today.</p>
       <div class="actions">
         <a class="button primary" href="apps.html">The apps</a>
         <a class="button" href="#roadmap">Real status</a>
@@ -682,7 +684,7 @@ def build_architecture():
     <div class="container">
       <div class="section-heading">
         <div><p class="eyebrow">3 &middot; Roadmap</p><h2 class="section-title">Roadmap and real status</h2></div>
-        <div><p class="lead">28 repositories planned: 4 foundation repos and 24 apps. All four foundation repos exist, eight apps ship releases and one more has a repository. Status as of {UPDATED}.</p></div>
+        <div><p class="lead">28 repositories planned: 4 foundation repos and 28 apps. All four foundation repos exist, eight apps ship releases and one more has a repository. Status as of {UPDATED}.</p></div>
       </div>
       <div class="scroll">
       <table>
@@ -701,7 +703,7 @@ def build_architecture():
         </tr>
         <tr>
           <td class="ph">Phase 2</td><td>Media and utility</td><td class="num">6</td>
-          <td class="apps">Gallery, Music, Recorder, PDF Viewer, Device Info, Weather</td><td class="num">6-8 weeks</td>
+          <td class="apps">Music, Recorder, PDF Viewer, Device Info, Weather</td><td class="num">6-8 weeks</td>
           <td><span class="st st-done">Gallery and Music released</span></td>
         </tr>
         <tr>
@@ -717,9 +719,9 @@ def build_architecture():
         </tbody>
       </table>
       </div>
-      <p class="note" style="margin-top:22px">7 apps are easy, 12 medium and 5 hard. The timeline assumes part-time work and is a floor, not a promise. Seven apps have public releases (Browser, Camera, Gallery, Music, Dialer, Contacts, Messages); Files and Notes have repositories without one. Several of those releases are debug builds, which the app pages say plainly.</p>
+      <p class="note" style="margin-top:22px">7 apps are easy, 12 medium and 5 hard. The timeline assumes part-time work and is a floor, not a promise. Seven apps have public releases (Browser, Camera, Photos, Music, Dialer, Contacts, Messages); Files and Notes have repositories without one. Several of those releases are debug builds, which the app pages say plainly.</p>
       <h3 style="margin:34px 0 10px">Outside the 24</h3>
-      <p class="lead">Seven projects sit beside the plan and are not counted in the table. Each has its own page on the apps screen: the Appstore, Photos, Video Player, Drive, Browser Mini X, Photo Editor and the Web Store. Two of them are not one app but a family: the video player ships for Android, Windows, macOS, Linux and the web from one Compose Multiplatform codebase, and <code>nijatva-video-player</code> is its Android-only sibling.</p>
+      <p class="lead">Seven projects sit beside the plan and are not counted in the table. Each has its own page on the apps screen: the Appstore, Photos, Video Player, Photo Editor and the Web Store. Two of them are not one app but a family: the video player ships for Android, Windows, macOS, Linux and the web from one Compose Multiplatform codebase, and <code>nijatva-video-player</code> is its Android-only sibling.</p>
     </div>
   </section>
 
@@ -736,7 +738,7 @@ def build_architecture():
         <tr><td class="ph">Push notifications</td><td class="no">Firebase Cloud Messaging</td><td class="yes">UnifiedPush / ntfy / foreground WebSocket</td><td class="apps">Most apps here need no push at all</td></tr>
         <tr><td class="ph">Storage access</td><td class="no">MANAGE_EXTERNAL_STORAGE</td><td class="yes">Storage Access Framework, Photo Picker</td><td class="apps">A revoked grant shows an empty state, not a crash</td></tr>
         <tr><td class="ph">Maps and location</td><td class="no">Google Maps SDK, FusedLocationProvider</td><td class="yes">osmdroid / MapLibre + OSM, LocationManager</td><td class="apps">Manual city entry is the primary path</td></tr>
-        <tr><td class="ph">On-device ML</td><td class="no">ML Kit (Play Services variant)</td><td class="yes">Bundled TFLite / whisper.cpp / Vosk</td><td class="apps">Model ships in the APK, runs locally</td></tr>
+        <tr><td class="ph">On-device ML</td><td class="no">ML Kit (ads SDKs variant)</td><td class="yes">Bundled TFLite / whisper.cpp / Vosk</td><td class="apps">Model ships in the APK, runs locally</td></tr>
         <tr><td class="ph">Ads</td><td class="no">AdMob</td><td class="yes">Nothing</td><td class="apps">An ad SDK is a tracking SDK</td></tr>
         <tr><td class="ph">Crash and analytics</td><td class="no">Crashlytics, Firebase Analytics</td><td class="yes">Nothing, or self-hosted Sentry; local log export</td><td class="apps">Default is nothing</td></tr>
         <tr><td class="ph">Accounts</td><td class="no">Google Sign-In</td><td class="yes">No account at all</td><td class="apps">This is the entire pitch</td></tr>
@@ -773,7 +775,7 @@ def build_architecture():
 </main>
 {footer("")}"""
     return head("Architecture — Nijatva",
-                "How the Nijatva suite is structured: four foundation modules, 24 Android apps, one screen skeleton, and the rules that keep Google Play Services out.",
+                "How the Nijatva suite is structured: four foundation modules, 24 Android apps, one screen skeleton, and the rules that keep third-party SDKs out.",
                 SITE + "/architecture.html") + body
 
 
@@ -810,7 +812,7 @@ def build_developer():
       <div class="avatar">{avatar}</div>
       <h1>Vasudev Dangaya</h1>
       <p class="dev-handle">@vasudev-work</p>
-      <p class="dev-bio">Builds Android apps in Kotlin and Jetpack Compose, without Google Play Services.</p>
+      <p class="dev-bio">Builds Android apps in Kotlin and Jetpack Compose, without ads or tracking.</p>
       <p class="dev-bio">Nijatva is the current project: {apps} small apps, no accounts, no ads, no analytics.</p>
 
       <div class="dev-stats" role="list">
@@ -853,7 +855,7 @@ def build_developer():
 </main>
 {footer("")}"""
     return head("Developer — Nijatva",
-                "Vasudev Dangaya, independent developer in India. Builds Nijatva: 24 small Android apps without Google Play Services, accounts, ads or analytics.",
+                "Vasudev Dangaya, independent developer in India. Builds Nijatva: 24 small Android apps without ads or tracking, accounts, ads or analytics.",
                 SITE + "/developer.html") + body
 
 

@@ -1,6 +1,6 @@
 # Nijatva Suite — architecture
 
-Local-first. Zero tracking. No Google Play Services.
+Local-first. Zero tracking. No ads, no tracking.
 
 The suite is four foundation modules and 24 Android apps. Everything below is the
 agreed structure as of the Phase 0 / Phase 1 build.
@@ -76,7 +76,7 @@ Two rules are visible in the skeleton itself:
 | 3 | Phone roles | 9 | Dialer, Contacts, SMS, Calendar, Camera, Expenses, Tasks, RSS, Vault | 8-10 weeks | Camera in progress (v0.3.0) |
 | 4 | Flagship | 4 | Keyboard, Launcher, Browser, App Manager | 10-12 weeks | Browser shipped (v2.0.3) |
 
-Totals: 24 apps, 4 foundation repos, 28 repositories. 7 easy, 12 medium,
+Totals: 28 apps, 4 foundation repos, 28 repositories. 7 easy, 12 medium,
 5 hard. Timeline assumes part-time work and is a floor, not a promise.
 
 Status as of 13 November 2026. Only two apps have real code: the Browser has
@@ -97,7 +97,7 @@ table above.
 | Push notifications | Firebase Cloud Messaging | UnifiedPush / ntfy / foreground WebSocket | Most apps here need no push at all |
 | Storage access | MANAGE_EXTERNAL_STORAGE | Storage Access Framework, Photo Picker | A revoked grant shows an empty state, not a crash |
 | Maps and location | Google Maps SDK, FusedLocationProvider | osmdroid / MapLibre + OSM; LocationManager | Manual city entry is the primary path |
-| On-device ML | ML Kit (Play Services variant) | Bundled TFLite / whisper.cpp / Vosk | Model ships in the APK, runs locally |
+| On-device ML | ML Kit (ads SDKs variant) | Bundled TFLite / whisper.cpp / Vosk | Model ships in the APK, runs locally |
 | Ads | AdMob | Nothing | An ad SDK is a tracking SDK |
 | Crash and analytics | Crashlytics, Firebase Analytics | Nothing, or self-hosted Sentry; local log export | Default is nothing |
 | Accounts | Google Sign-In | No account at all | This is the entire pitch |

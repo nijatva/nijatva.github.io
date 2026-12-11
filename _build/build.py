@@ -279,8 +279,9 @@ def build_index():
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Made in India</p>
-        <h1 class="hero-title">Nijatva</h1>
-        <p class="lead lede-narrow">Twenty-four small, single-purpose Android apps for the things a phone already does. Each one does a job and then gets out of the way. No account, no ads, no tracker, no ads, no tracking.</p>
+        <p class="eyebrow" style="margin:0 0 10px">Android apps &middot; offline-first &middot; no account</p>
+        <h1 class="hero-title">Apps that work <em style="font-style:normal;color:var(--accent)">without</em> the internet &mdash; and say so when they don't.</h1>
+        <p class="lead lede-narrow">28 native Android apps: notes, files, photos, camera, contacts, dialer, messages, browser, music, video, vault, launcher. No ads, no tracking, no account. Nothing leaves your phone unless you send it yourself.</p>
         <div class="actions">
           <a class="button primary" href="apps.html">Explore the 28 apps</a>
           <a class="button" href="architecture.html">How it is built</a>
@@ -295,6 +296,31 @@ def build_index():
     </div>
   </section>
 
+  <section class="section" id="what-you-get">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">What you can get</p>
+          <h2 class="section-title">Three different things, kept apart</h2>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
+        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+          <strong style="display:block;margin-bottom:6px">Android app (APK)</strong>
+          <span style="color:var(--muted);font-size:13.5px">The real product. Native, installable, signed.</span>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+          <strong style="display:block;margin-bottom:6px">UI prototype</strong>
+          <span style="color:var(--muted);font-size:13.5px">A browser mock-up of the screens &mdash; a design demo, not the app.</span>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+          <strong style="display:block;margin-bottom:6px">Source code</strong>
+          <span style="color:var(--muted);font-size:13.5px">The repository on GitHub. Build it yourself.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-band" id="available">
     <div class="container">
       <div class="section-heading">
@@ -303,7 +329,7 @@ def build_index():
           <h2 class="section-title">Eight apps ship releases</h2>
         </div>
         <div>
-          <p class="lead">Eight of the twenty-four have a downloadable build, and three more ship beside them — Photos, Video Player and the Web Store. The Appstore ties them together.</p>
+          <p class="lead">Eleven of the twenty-eight have a downloadable build, and three more ship beside them — Photos, Video Player and the Web Store. The Appstore ties them together.</p>
           <a class="section-link" href="apps.html">View the full list</a>
         </div>
       </div>
@@ -377,7 +403,7 @@ def build_index():
       <p class="eyebrow">The name</p>
       <h2 class="section-title">Why "Nijatva"?</h2>
       <p class="lead">In Sanskrit, <em>nijatva</em> means own-ness &mdash; the state of being your own. It is a good word for software that does not ask for your data in exchange for doing its job.</p>
-      <p class="lead">Nijatva is built in India, independently. The Browser ships releases today; the Camera is being built in the open; the rest of the twenty-four are planned, and this site says which is which.</p>
+      <p class="lead">Nijatva is built in India, independently. The Browser ships releases today; the Camera is being built in the open; the rest of the twenty-eight are planned, and this site says which is which.</p>
       <div class="actions"><a class="button primary" href="apps.html">See the apps</a>
       <a class="button" href="mailto:{EMAIL}">Write to us</a></div>
     </div>
@@ -420,7 +446,7 @@ def build_apps():
       <div class="section-heading">
         <div>
           <p class="eyebrow">Ecosystem</p>
-          <h2 class="section-title">Not one of the 24</h2>
+          <h2 class="section-title">Not one of the 28</h2>
         </div>
         <div><p class="lead">Seven projects that sit beside the plan: the store that ships the suite, Photos with on-device machine learning, a player that runs on five platforms, and a file vault.</p></div>
       </div>
@@ -534,8 +560,9 @@ def build_app_pages():
             actions.insert(0, f'<a class="button" href="{local_href(app["website"])}">{ICON_LINK}Website</a>')
         if app["status"] == "shipped":
             actions.insert(0, f'<a class="button primary" href="{GH}/{repo_name}/releases/latest">{ICON_DOWNLOAD}Download</a>')
-        if app.get("web"):
-            actions.insert(0, f'<a class="button primary" href="{web_href(app["web"])}">{ICON_PLAY}Open web app</a>')
+        # A browser mock-up is a design demo, never the product. The label has to say so.
+        if app.get("proto"):
+            actions.insert(0, f'<a class="button" href="{local_href(app["proto"])}">{ICON_PLAY}View UI prototype</a>')
         actions = "\n          ".join(actions)
 
         features = "\n".join(f'        <li>{E(f)}</li>' for f in app["features"])
@@ -545,8 +572,9 @@ def build_app_pages():
             repo_row = f'<dd>{E(repo_name)} <span style="font-weight:400;color:var(--muted)">(private)</span></dd>'
         else:
             repo_row = f'<dd>{E(repo_name)} <span style="font-weight:400;color:var(--muted)">(planned)</span></dd>'
-        web_row = (f'\n        <div><dt>Web app</dt><dd><a href="{web_href(app["web"])}">Open in browser</a></dd></div>'
-                   if app.get("web") else "")
+        web_row = (f'\n        <div><dt>UI prototype</dt><dd><a href="{local_href(app["proto"])}">Open the demo</a>'
+                   f' <span style="font-weight:400;color:var(--muted)">(browser mock-up, not the app)</span></dd></div>'
+                   if app.get("proto") else "")
         note = f'\n      <p class="note">{E(app["note"])}</p>' if app.get("note") else ""
 
         pager = ""
@@ -586,7 +614,7 @@ def build_app_pages():
       </div>
       <dl class="app-meta">
         <div><dt>Status</dt><dd>{status}</dd></div>
-        <div><dt>{"Part of" if app["phase"] == 0 else "Phase"}</dt><dd>{(E("The ecosystem, not the 24")) if app["phase"] == 0 else (str(app["phase"]) + " &middot; " + E(PHASES[app["phase"]][0]))}</dd></div>
+        <div><dt>{"Part of" if app["phase"] == 0 else "Phase"}</dt><dd>{(E("The ecosystem, not the 28")) if app["phase"] == 0 else (str(app["phase"]) + " &middot; " + E(PHASES[app["phase"]][0]))}</dd></div>
         <div><dt>Build size</dt><dd>{SIZE_LABEL[app["size"]]}</dd></div>
         <div><dt>Repository</dt>{repo_row}</div>{web_row}
         <div><dt>Store</dt><dd>None &middot; APK only</dd></div>
@@ -666,7 +694,7 @@ def build_architecture():
     <div class="container">
       <div class="section-heading">
         <div><p class="eyebrow">2 &middot; One skeleton</p><h2 class="section-title">Learn one app, know all 24</h2></div>
-        <div><p class="lead">Every app uses the same Compose skeleton, so a user who learns one app knows all twenty-four.</p></div>
+        <div><p class="lead">Every app uses the same Compose skeleton, so a user who learns one app knows all twenty-eight.</p></div>
       </div>
       <div class="phone">
         <div class="p-top"><span>&larr; Nijatva Notes</span><span class="off">Offline mode</span></div>

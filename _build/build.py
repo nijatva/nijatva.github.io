@@ -244,7 +244,7 @@ def build_index():
 
     trust = [
         ("shield", "No ads, no tracking",
-         "Built for AOSP without GMS, so it runs on de-Googled Android and on BharOS."),
+         "No ad, analytics or crash-reporting SDK is linked in. Play Services is allowed only where a feature has no offline equivalent, and the app must say so."),
         ("user", "No accounts", "There is nothing to sign up for. Everything stays in device storage."),
         ("eye", "No ads or analytics", "No tracking SDK is linked in. Not disabled, not opt-out. Absent."),
         ("flag", "Made in India", "Indian languages and Indian networks as the first target, not an afterthought."),
@@ -326,10 +326,10 @@ def build_index():
       <div class="section-heading">
         <div>
           <p class="eyebrow">Available now</p>
-          <h2 class="section-title">Eight apps ship releases</h2>
+          <h2 class="section-title">{len([a for a in APPS if a["status"] == "shipped"])} apps ship releases</h2>
         </div>
         <div>
-          <p class="lead">Eleven of the twenty-eight have a downloadable build, and three more ship beside them — Photos, Video Player and the Web Store. The Appstore ties them together.</p>
+          <p class="lead">{len([a for a in APPS if a["status"] == "shipped"])} of the {len(APPS)} have a signed APK you can install today. The Appstore ties them together.</p>
           <a class="section-link" href="apps.html">View the full list</a>
         </div>
       </div>
@@ -344,7 +344,7 @@ def build_index():
       <div class="section-heading">
         <div>
           <p class="eyebrow">The suite</p>
-          <h2 class="section-title">28 apps, built in four phases</h2>
+          <h2 class="section-title">{len([a for a in APPS if a["phase"] > 0])} apps in four phases, {len([a for a in APPS if a["phase"] == 0])} in the ecosystem</h2>
         </div>
         <div>
           <p class="lead">Foundation first, then the small apps, then the phone roles, then the flagship builds. Nothing ships until the shared pieces exist.</p>
@@ -383,7 +383,7 @@ def build_index():
       <article class="panel">
         <p class="eyebrow">Status</p>
         <h2>What exists today</h2>
-        <p>Eight apps have releases, one more has a repository without one, and fifteen are planned. The roadmap page says so in a table rather than in adjectives.</p>
+        <p>{len([a for a in APPS if a["status"] == "shipped"])} apps have a signed release, {len([a for a in APPS if a["status"] == "in-progress"])} are in the build, and {len([a for a in APPS if a["status"] == "planned"])} are planned. The roadmap page says so in a table rather than in adjectives.</p>
         <div class="text-link-list"><a href="architecture.html#roadmap">Real status</a></div>
       </article>
       <article class="panel">
@@ -411,7 +411,7 @@ def build_index():
 
 </main>
 {footer("")}"""
-    return head("Nijatva — 24 Android apps with no ads, no tracking",
+    return head("Nijatva — 28 Android apps with no ads, no tracking",
                 "Nijatva is a suite of 24 small, single-purpose Android apps built without ads or tracking, accounts, ads or analytics. Made in India.",
                 SITE + "/") + body
 
@@ -476,7 +476,7 @@ def build_apps():
         <div>
           <p class="eyebrow">Apps</p>
           <h1 class="page-title">The Nijatva suite</h1>
-          <p class="lead">Twenty-four Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. Seven have releases today, two have repositories, fifteen are planned, and every card says which.</p>
+          <p class="lead">Twenty-eight Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. Ten have releases today, two have repositories, fifteen are planned, and every card says which.</p>
           <div class="actions" style="margin-top:22px">
 {chips}
           </div>
@@ -803,7 +803,7 @@ def build_architecture():
 </main>
 {footer("")}"""
     return head("Architecture — Nijatva",
-                "How the Nijatva suite is structured: four foundation modules, 24 Android apps, one screen skeleton, and the rules that keep third-party SDKs out.",
+                "How the Nijatva suite is structured: four foundation modules, 28 Android apps, one screen skeleton, and the rules that keep third-party SDKs out.",
                 SITE + "/architecture.html") + body
 
 

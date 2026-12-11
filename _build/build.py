@@ -246,13 +246,14 @@ def build_index():
         ("shield", "No ads, no tracking",
          "No ad, analytics or crash-reporting SDK is linked in. Play Services is allowed only where a feature has no offline equivalent, and the app must say so."),
         ("user", "No accounts", "There is nothing to sign up for. Everything stays in device storage."),
-        ("eye", "No ads or analytics", "No tracking SDK is linked in. Not disabled, not opt-out. Absent."),
+        ("wifi", "Offline-first", "Every app declares none, on-demand or background. A build fails when the declaration and the manifest disagree."),
         ("flag", "Made in India", "Indian languages and Indian networks as the first target, not an afterthought."),
     ]
     icons = {
         "shield": '<path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
         "user": '<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
         "eye": '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/>',
+        "wifi": '<path d="M3 9a15 15 0 0 1 18 0"/><path d="M6.5 12.5a10 10 0 0 1 11 0"/><path d="M10 16a5 5 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/>',
         "flag": '<path d="M6 21V4"/><path d="M6 4h12l-2.5 4L18 12H6"/>',
     }
     metrics = "\n".join(
@@ -278,8 +279,7 @@ def build_index():
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Made in India</p>
-        <p class="eyebrow" style="margin:0 0 10px">Android apps &middot; offline-first &middot; no account</p>
+                <p class="eyebrow" style="margin:0 0 10px">Android apps &middot; offline-first &middot; no account</p>
         <h1 class="hero-title">Apps that work <em style="font-style:normal;color:var(--accent)">without</em> the internet &mdash; and say so when they don't.</h1>
         <p class="lead lede-narrow">28 native Android apps: notes, files, photos, camera, contacts, dialer, messages, browser, music, video, vault, launcher. No ads, no tracking, no account. Nothing leaves your phone unless you send it yourself.</p>
         <div class="actions">
@@ -476,7 +476,7 @@ def build_apps():
         <div>
           <p class="eyebrow">Apps</p>
           <h1 class="page-title">The Nijatva suite</h1>
-          <p class="lead">Twenty-eight Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. Ten have releases today, two have repositories, fifteen are planned, and every card says which.</p>
+          <p class="lead">Twenty-eight Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. {len([a for a in APPS if a["status"] == "shipped"])} have releases today, {len([a for a in APPS if a["status"] == "in-progress"])} have repositories, {len([a for a in APPS if a["status"] == "planned"])} are planned, and every card says which.</p>
           <div class="actions" style="margin-top:22px">
 {chips}
           </div>

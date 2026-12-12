@@ -329,7 +329,7 @@ def build_index():
           <h2 class="section-title">{len([a for a in APPS if a["status"] == "shipped"])} apps ship releases</h2>
         </div>
         <div>
-          <p class="lead">{len([a for a in APPS if a["status"] == "shipped"])} of the {len(APPS)} have a signed APK you can install today. The Appstore ties them together.</p>
+          <p class="lead">{len([a for a in APPS if a["status"] == "shipped"])} of the {len(APPS)} have a signed APK you can install today. The Appstore carries the subset that has passed the release check; the index is the honest count.</p>
           <a class="section-link" href="apps.html">View the full list</a>
         </div>
       </div>
@@ -476,7 +476,11 @@ def build_apps():
         <div>
           <p class="eyebrow">Apps</p>
           <h1 class="page-title">The Nijatva suite</h1>
-          <p class="lead">Twenty-eight Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. {len([a for a in APPS if a["status"] == "shipped"])} have releases today, {len([a for a in APPS if a["status"] == "in-progress"])} have repositories, {len([a for a in APPS if a["status"] == "planned"])} are planned, and every card says which.</p>
+          <p class="lead">Twenty-eight Android apps for photos, files, calls, messages, music, notes, documents, the keyboard and the home screen. {len([a for a in APPS if a["status"] == "shipped"])} have releases today, {len([a for a in APPS if a["status"] == "in-progress"])} have repositories, {len([a for a in APPS if a["status"] == "planned"])} are planned, and every card says which.
+            A GitHub release and a place in the store index are different things: the index is
+            the smaller list of apps that have passed the release check, and
+            <a href="https://github.com/nijatva/nijatva-suite/blob/main/index-v1.json">its current
+            contents</a> are the honest count.</p>
           <div class="actions" style="margin-top:22px">
 {chips}
           </div>

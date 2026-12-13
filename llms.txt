@@ -1,0 +1,137 @@
+# Nijatva
+
+> A suite of Android apps built to work without a Google account, without ads, and
+> without a network connection wherever the feature allows it. Not a ROM. A set of
+> ordinary APKs plus a shared design system, a local search index, and one signing key.
+
+This file exists because a reader arriving at the website sees a list of app names and
+cannot tell what is built from what is planned. Every number below was read from the
+GitHub API, not written by hand. If a repository is listed with files and a size, the
+code exists and can be read at the URL given.
+
+## Measured totals
+
+- Repositories: 41
+- Files tracked: 3740
+- Code: about 6 MB
+- Repositories with a GitHub release: 13
+- Empty repositories: 1
+
+## Apps with code
+
+Each line: repository, primary language, code size, files, last commit, release.
+
+- photos — Photo library: on-device labelling, albums, vault, trash
+  https://github.com/nijatva/nijatva-photos · Kotlin 314 KB · 904 files · last commit 2026-12-12 · v1.0.0
+- browser — WebView browser: containers, tracker blocking, reader mode
+  https://github.com/nijatva/nijatva-browser · Kotlin 584 KB · 291 files · last commit 2026-12-12 · v2.0.3-desktop
+- dialer — Phone app with call log
+  https://github.com/nijatva/nijatva-dialer · Java 602 KB · 254 files · last commit 2026-12-12 · v1.6
+- design — Design tokens 1.2.0, icons, contrast check
+  https://github.com/nijatva/nijatva-design · HTML 29 KB · 208 files · last commit 2026-12-12 · no release yet
+- camera — Camera2: manual controls, RAW, night stacking, panorama
+  https://github.com/nijatva/nijatva-camera · Kotlin 457 KB · 166 files · last commit 2026-12-12 · v0.4.10-preview-match-debug
+- ai — Assistant with a local model bridge
+  https://github.com/nijatva/nijatva-ai · Java 388 KB · 140 files · last commit 2026-12-12 · no release yet
+- launcher — Home screen: drawer, search, widgets, folders, dock, QuickShade
+  https://github.com/nijatva/nijatva-launcher · Kotlin 493 KB · 112 files · last commit 2026-12-12 · no release yet
+- video-player — Media3 local video playback
+  https://github.com/nijatva/nijatva-video-player · Kotlin 283 KB · 103 files · last commit 2026-12-12 · no release yet
+- web-store — Userscripts for the browser
+  https://github.com/nijatva/nijatva-web-store · HTML 92 KB · 102 files · last commit 2026-12-12 · no release yet
+- file — File manager: tree, ZIP, media, text editor, app manager
+  https://github.com/nijatva/nijatva-file · Java 324 KB · 95 files · last commit 2026-12-12 · no release yet
+- gallery — Superseded by photos; archived
+  https://github.com/nijatva/nijatva-gallery · Kotlin 159 KB · 79 files · last commit 2026-12-12 · v0.1.3-appearance-debug
+- music-player — Offline audio player
+  https://github.com/nijatva/nijatva-music-player · Kotlin 106 KB · 74 files · last commit 2026-12-12 · v1.1.2
+- photo-editor — Crop, adjust, filter
+  https://github.com/nijatva/nijatva-photo-editor · Kotlin 207 KB · 72 files · last commit 2026-12-12 · v1.6.0
+- keyboard — IME with Hinglish transliteration and a learned word store
+  https://github.com/nijatva/nijatva-keyboard · Kotlin 98 KB · 70 files · last commit 2026-12-12 · no release yet
+- appstore — Installs from a signed index after verifying the APK
+  https://github.com/nijatva/nijatva-appstore · Kotlin 109 KB · 68 files · last commit 2026-12-12 · no release yet
+- templates — The project template every new app starts from
+  https://github.com/nijatva/nijatva-templates · Python 36 KB · 68 files · last commit 2026-12-12 · v1.0.0
+- tasks — Task list with dates and reminders
+  https://github.com/nijatva/nijatva-tasks · Kotlin 24 KB · 61 files · last commit 2026-12-12 · no release yet
+- calendar — Month grid, day list, events
+  https://github.com/nijatva/nijatva-calendar · Kotlin 23 KB · 60 files · last commit 2026-12-12 · no release yet
+- expenses — Ledger in integer paise, month total, CSV
+  https://github.com/nijatva/nijatva-expenses · Kotlin 20 KB · 60 files · last commit 2026-12-12 · no release yet
+- clock — World clock, alarms, timer, stopwatch
+  https://github.com/nijatva/nijatva-clock · Kotlin 45 KB · 59 files · last commit 2026-12-12 · no release yet
+- pdf — PDF viewer on the platform PdfRenderer
+  https://github.com/nijatva/nijatva-pdf · Python 20 KB · 58 files · last commit 2026-12-12 · no release yet
+- recorder — Microphone capture, list, playback
+  https://github.com/nijatva/nijatva-recorder · Python 20 KB · 58 files · last commit 2026-12-12 · no release yet
+- rss — Feed reader, network only on demand
+  https://github.com/nijatva/nijatva-rss · Python 20 KB · 58 files · last commit 2026-12-12 · no release yet
+- qr — QR generation with ZXing core
+  https://github.com/nijatva/nijatva-qr · Python 20 KB · 57 files · last commit 2026-12-12 · no release yet
+- notes — Markdown notes, encrypted vault, publishes to the hub
+  https://github.com/nijatva/nijatva-notes · Java 51 KB · 47 files · last commit 2026-12-12 · v0.3.0
+- unisearch — Search provider across the suite
+  https://github.com/nijatva/nijatva-unisearch · Kotlin 246 KB · 42 files · last commit 2026-12-12 · no release yet
+- contacts — Contacts with VCF import and export
+  https://github.com/nijatva/nijatva-contacts · Java 148 KB · 40 files · last commit 2026-12-12 · v1.3
+- translate — On-device translation for Indian languages
+  https://github.com/nijatva/nijatva-translate · Kotlin 50 KB · 40 files · last commit 2026-12-12 · no release yet
+- messages — SMS with categories and OTP detection
+  https://github.com/nijatva/nijatva-messages · Java 110 KB · 38 files · last commit 2026-12-12 · v1.3
+- calc — Calculator with history and unit conversion
+  https://github.com/nijatva/nijatva-calc · Kotlin 80 KB · 34 files · last commit 2026-12-12 · v1.0.1
+- core — Shared library: signature UI kit, IPC contract, logging
+  https://github.com/nijatva/nijatva-core · Java 85 KB · 34 files · last commit 2026-12-12 · v1.0.0
+- reader-engine — Article extraction
+  https://github.com/nijatva/nijatva-reader-engine · Kotlin 53 KB · 34 files · last commit 2026-12-12 · no release yet
+- settings — The suite's control panel
+  https://github.com/nijatva/nijatva-settings · Kotlin 29 KB · 34 files · last commit 2026-12-12 · no release yet
+- hub — Local search index behind a signature permission
+  https://github.com/nijatva/nijatva-hub · Java 44 KB · 31 files · last commit 2026-12-12 · no release yet
+- vault — Empty repository; the vault code currently lives in notes
+  https://github.com/nijatva/nijatva-vault · Kotlin 122 KB · 30 files · last commit 2026-12-12 · no release yet
+- suite — App index and release policy
+  https://github.com/nijatva/nijatva-suite · Python 21 KB · 21 files · last commit 2026-12-12 · no release yet
+- index — The signed app index
+  https://github.com/nijatva/nijatva-index · Python 18 KB · 17 files · last commit 2026-12-12 · no release yet
+- qa — APK scanning, permission policy, crash grouping
+  https://github.com/nijatva/nijatva-qa · Python 29 KB · 16 files · last commit 2026-12-12 · no release yet
+
+## Empty or nearly empty repositories
+
+- appstore-catalog — 2 files. The catalogue the index is built from
+- interop-tests — 3 files. Cross-app contract tests
+- sampark — 0 files. Empty repository; design spec and prototype only
+
+## What this suite claims, and what enforces it
+
+- **No ads, no analytics.** Enforced by a Gradle guard that fails the build on a
+  GMS, Firebase, AdMob or analytics artefact. See nijatva-core.
+- **Permissions stay in their class.** Every app declares a class (utility, media,
+  media-online, phone, browser, vault, file-manager) and CI fails if the manifest
+  asks for anything outside it. See nijatva-qa.
+- **One signature.** Every release APK is signed with the suite key, and the build
+  refuses to produce a release without it.
+- **One palette.** Colours come from nijatva-design tokens 1.2.0; a contrast check
+  fails the build if any pair drops below 4.5:1.
+- **Search across apps.** nijatva-hub is a local index behind a signature permission.
+  Apps publish rows; the launcher searches them. No network involved.
+
+## What is not true
+
+- This is not an operating system and does not replace Android. It is a shell: a
+  launcher, a settings app, a keyboard, and apps that hold Android's default roles.
+- Lock screen replacement, Wi-Fi and Bluetooth toggles, app freezing and battery
+  health are not possible for an ordinary APK. Where the site says a feature exists,
+  it is a screen or a link to Android's own settings, not a system control.
+- Most apps are not on a store yet. The index carries the ones that have passed the
+  release check; its current contents are the honest count.
+
+## Where to look
+
+- Website: https://nijatva.github.io
+- Store index: https://github.com/nijatva/nijatva-suite/blob/main/index-v1.json
+- Design tokens: https://github.com/nijatva/nijatva-design/blob/main/tokens/tokens.json
+- Policy: https://github.com/nijatva/nijatva-qa/blob/main/njqa.py
+- Licence: GPL-3.0-or-later, in every repository

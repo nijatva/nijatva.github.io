@@ -464,8 +464,8 @@ def build_apps():
         <h3><code>{E(name)}</code></h3>
         <div class="badge-row"><span class="badge">{E(role)}</span><span class="status-badge planned">README only</span></div>
         <p>{E(desc)}</p>
-        <div class="app-card-actions"><a class="button subtle" href="{GH}/{name}">Repository</a></div>
-      </article>""" for name, role, desc in FOUNDATION)
+        <div class="app-card-actions"><a class="button subtle" href="{GH}/{entry[3] if len(entry) > 3 else name}">Repository</a></div>
+      </article>""" for entry in FOUNDATION for name, role, desc in [entry[:3]])
 
     body = f"""{header("", "apps.html")}
 <main id="main">
@@ -816,10 +816,13 @@ def build_architecture():
 def build_developer():
     # facts pulled from the GitHub API on 13 November 2026; update the numbers here
     repos = 28
+    # Every count on this page comes from the same list as its denominator. They used to be
+    # mixed: "24 of the 23 apps" is what happens when the numerator counts all 28 and the
+    # denominator counts the 23 in phases.
     apps = len(SUITE)
-    shipped = len([a for a in APPS if a["status"] == "shipped"])
-    coded = len([a for a in APPS if a["status"] != "planned"])
-    maintain = [a for a in APPS if a["status"] != "planned"]
+    shipped = len([a for a in SUITE if a["status"] == "shipped"])
+    coded = len([a for a in SUITE if a["status"] != "planned"])
+    maintain = [a for a in SUITE if a["status"] != "planned"]
     # drop a square photo at assets/developer.jpg and rebuild to replace the monogram
     photo = ROOT / "assets" / "developer.jpg"
     avatar = ('<img src="assets/developer.jpg" alt="Vasudev Dangaya">' if photo.exists()

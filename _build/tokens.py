@@ -6,32 +6,41 @@ the Appearance control) and falls back to prefers-color-scheme when scripting is
 """
 import pathlib, sys
 
-# base surfaces per scheme
+# Material 3 neutral tones, the palette a Pixel uses when it has no wallpaper colour to read.
+# The names are the site's; the values are Material Design's surface roles:
+#
+#   paper          surface                      the page itself
+#   surface        surface-container-low        a card resting on the page
+#   surface_quiet  surface-container            a card on a card, or a pressed row
+#   line           outline-variant              hairlines only, never a fill
+#   ink            on-surface                   body text
+#   ink_soft       on-surface-variant           secondary text
+#   muted          outline                      the quietest text that still reads
 BASE = {
-    "light": dict(ink="#14162b", ink_soft="#3d4260", muted="#5f647e", paper="#fbfaf6",
-                  surface="#ffffff", surface_quiet="#f4f2ea", line="#e2ded2",
-                  indigo="#1b1f45", indigo_solid="#1b1f45", on_indigo="#ffffff",
-                  indigo_soft="#eceefb", green="#1f5130", green_soft="#e8f3ea",
-                  blue="#1f4d78", blue_soft="#e7eff7",
-                  shadow="0 18px 44px rgba(20, 22, 43, .10)",
-                  footer_bg="#14162b", footer_ink="#f2f3fb", footer_muted="#b6bad6",
+    "light": dict(ink="#1c1b1f", ink_soft="#49454f", muted="#6a6470", paper="#f8f4fa",
+                  surface="#fffbfe", surface_quiet="#f3edf7", line="#e7e0ec",
+                  indigo="#262a5c", indigo_solid="#262a5c", on_indigo="#ffffff",
+                  indigo_soft="#e9e7f5", green="#1f5130", green_soft="#e6f0e8",
+                  blue="#1f4d78", blue_soft="#e5eef6",
+                  shadow="none",
+                  footer_bg="#1c1b1f", footer_ink="#f2f3fb", footer_muted="#cac4d0",
                   color_scheme="light"),
-    "dark": dict(ink="#eef0f8", ink_soft="#c5c9dd", muted="#9ba1bf", paper="#0c0e1c",
-                 surface="#151933", surface_quiet="#1b2040", line="#2b3157",
-                 indigo="#c3c9f2", indigo_solid="#2b3168", on_indigo="#f2f3fb",
-                 indigo_soft="#1d2142", green="#8ed6a3", green_soft="#14301f",
-                 blue="#9dc3ea", blue_soft="#122639",
-                 shadow="0 18px 44px rgba(0, 0, 0, .45)",
-                 footer_bg="#06070f", footer_ink="#eef0f8", footer_muted="#a8adc9",
+    "dark": dict(ink="#e6e0e9", ink_soft="#cac4d0", muted="#938f99", paper="#0f0d13",
+                 surface="#1d1b20", surface_quiet="#2b2930", line="#49454f",
+                 indigo="#c3c9f2", indigo_solid="#3b3f6e", on_indigo="#f2f3fb",
+                 indigo_soft="#26263a", green="#8ed6a3", green_soft="#17301f",
+                 blue="#9dc3ea", blue_soft="#16273a",
+                 shadow="none",
+                 footer_bg="#000000", footer_ink="#e6e0e9", footer_muted="#cac4d0",
                  color_scheme="dark"),
-    # true black for OLED; surfaces stay a hair above #000 so borders still read
-    "black": dict(ink="#f2f2f6", ink_soft="#c9c9d2", muted="#9c9caa", paper="#000000",
-                  surface="#0a0a0f", surface_quiet="#141419", line="#26262e",
-                  indigo="#c3c9f2", indigo_solid="#262a52", on_indigo="#f2f3fb",
-                  indigo_soft="#16161d", green="#8ed6a3", green_soft="#0f2417",
-                  blue="#9dc3ea", blue_soft="#0d1b28",
-                  shadow="0 18px 44px rgba(0, 0, 0, .8)",
-                  footer_bg="#000000", footer_ink="#f2f2f6", footer_muted="#a5a5b3",
+    # true black for OLED; the containers step up so a card still reads as a card
+    "black": dict(ink="#e6e0e9", ink_soft="#cac4d0", muted="#938f99", paper="#000000",
+                  surface="#0d0d0f", surface_quiet="#1a1a1e", line="#33313a",
+                  indigo="#c3c9f2", indigo_solid="#3b3f6e", on_indigo="#f2f3fb",
+                  indigo_soft="#1c1c26", green="#8ed6a3", green_soft="#102417",
+                  blue="#9dc3ea", blue_soft="#0f1c28",
+                  shadow="none",
+                  footer_bg="#000000", footer_ink="#e6e0e9", footer_muted="#cac4d0",
                   color_scheme="dark"),
 }
 
@@ -70,7 +79,10 @@ def ratio(a, b):
 
 def base_block(scheme):
     b = BASE[scheme]
-    lines = [f"  color-scheme: {b['color_scheme']};"]
+    lines = [f"  color-scheme: {b['color_scheme']};",
+             "  --radius-card: 28px;",
+             "  --radius-pill: 999px;",
+             "  --radius-chip: 16px;"]
     for k, v in b.items():
         if k == "color_scheme":
             continue

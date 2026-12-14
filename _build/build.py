@@ -305,15 +305,15 @@ def build_index():
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">
-        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+        <div style="border:1px solid var(--line);border-radius:var(--radius-card);padding:20px">
           <strong style="display:block;margin-bottom:6px">Android app (APK)</strong>
           <span style="color:var(--muted);font-size:13.5px">The real product. Native, installable, signed.</span>
         </div>
-        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+        <div style="border:1px solid var(--line);border-radius:var(--radius-card);padding:20px">
           <strong style="display:block;margin-bottom:6px">UI prototype</strong>
           <span style="color:var(--muted);font-size:13.5px">A browser mock-up of the screens &mdash; a design demo, not the app.</span>
         </div>
-        <div style="border:1px solid var(--line);border-radius:16px;padding:20px">
+        <div style="border:1px solid var(--line);border-radius:var(--radius-card);padding:20px">
           <strong style="display:block;margin-bottom:6px">Source code</strong>
           <span style="color:var(--muted);font-size:13.5px">The repository on GitHub. Build it yourself.</span>
         </div>
